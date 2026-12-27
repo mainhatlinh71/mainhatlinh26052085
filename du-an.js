@@ -23,7 +23,7 @@ const projects = [
     summary:'Em tạo một tệp ghi chú trên iPad và theo dõi vị trí của tệp qua chín bước. Sau khi chuyển tệp vào thư mục con, em thử xóa tệp rồi tìm lại trong mục Đã xóa gần đây.',
     goals:[
       'Tạo thư mục thực hành và đặt tên để nhận ra tệp ghi chú.',
-      'Phân biệt thao tác sao chép với di chuyển bằng cách kiểm tra thư mục đích.',
+      'Phân biệt sao chép với di chuyển bằng cách đối chiếu thư mục ban đầu và thư mục đích.',
       'Tìm hai lựa chọn khôi phục và xóa vĩnh viễn.'
     ],
     tools:['Tệp trên iPad','iCloud Drive'],
@@ -36,7 +36,7 @@ const projects = [
     ],
     body:`<h4>Tệp ghi chú nằm ở đâu?</h4>
       <div class="panel"><p>iCloud Drive → ThucHanh_Mai Nhật Linh → TaiLieu → <strong>GhiChuQuanTrong</strong></p></div>
-      <p>Em đặt tên thư mục ngoài theo bài thực hành và họ tên của mình. Bên trong, tên TaiLieu cho biết nơi lưu tài liệu, còn GhiChuQuanTrong gợi nội dung của tệp. Em viết hoa chữ đầu mỗi từ để dễ đọc hai tên viết liền.</p>
+      <p>Em đặt tên thư mục ngoài theo bài thực hành và họ tên của mình. Bên trong, tên TaiLieu cho biết nơi lưu tài liệu, còn GhiChuQuanTrong gợi nội dung của tệp. Em viết hoa chữ đầu mỗi từ để đọc hai tên viết liền. Khi chia sẻ thư mục thực hành, phần họ tên giúp phân biệt bài của em với bài của các bạn.</p>
       <h4>Đối chiếu vị trí của tệp qua từng ảnh</h4>
       <ul>
         <li>Ở ảnh 5, tệp ghi chú nằm cạnh thư mục TaiLieu. Thư mục này còn trống.</li>
@@ -80,6 +80,31 @@ const projects = [
         <li><strong>Hạng C · 5–6 điểm</strong> gồm 1 nguồn chỉ dùng để tham khảo.</li>
       </ul>
       <p>Em loại nguồn dưới 5 điểm. Với bài của Dương Tấn Khoa, ảnh Google Scholar ghi năm 2019. Em dùng năm 2018 theo trang lưu chiểu của kỷ yếu UEH.</p>
+      <section class="search-log" aria-labelledby="advanced-search">
+      <h4 id="advanced-search">Tìm lại năm tài liệu bằng bốn truy vấn nâng cao</h4>
+      <p>Hai ảnh Google và Google Scholar ghi lại lần tìm từ khóa ban đầu. Khi hoàn thiện Portfolio, Codex hỗ trợ chạy thêm bốn truy vấn để tìm lại năm tài liệu đã có trong báo cáo. Mỗi ô dưới đây ghi câu truy vấn, lý do chọn bộ lọc và tài liệu đối chiếu.</p>
+      <ol class="search-tests"><li>
+        <div><strong>01 · Cụm từ chính xác</strong><a href="https://www.google.com/search?q=site%3Amdpi.com%20%22digital%20transformation%22%20%22Vietnamese%20commercial%20banks%22%20-cryptocurrency" target="_blank" rel="noopener noreferrer">Tìm lại trên Google ↗</a></div>
+        <code>site:mdpi.com "digital transformation" "Vietnamese commercial banks" -cryptocurrency</code>
+        <p>Giới hạn ở MDPI, tìm hai cụm chính xác và loại bớt kết quả về tiền mã hóa.</p><p><a href="https://www.mdpi.com/1911-8074/15/1/21" target="_blank" rel="noopener noreferrer">Do và cộng sự (2022)</a> nghiên cứu hiệu quả hoạt động của 13 ngân hàng.</p>
+      </li>
+<li>
+        <div><strong>02 · Tài liệu toàn văn</strong><a href="https://www.google.com/search?q=site%3Asob.ueh.edu.vn%20filetype%3Apdf%20%22Fintech%22%20%22D%C6%B0%C6%A1ng%20T%E1%BA%A5n%20Khoa%22" target="_blank" rel="noopener noreferrer">Tìm lại trên Google ↗</a></div>
+        <code>site:sob.ueh.edu.vn filetype:pdf "Fintech" "Dương Tấn Khoa"</code>
+        <p>Dùng tên tác giả và lọc định dạng PDF trên trang Khoa Ngân hàng UEH.</p><p><a href="https://sob.ueh.edu.vn/wp-content/uploads/2018/11/11.-DUONG-TAN-KHOA.pdf" target="_blank" rel="noopener noreferrer">Bài của Dương Tấn Khoa</a> nằm trong kỷ yếu năm 2018.</p>
+      </li>
+<li>
+        <div><strong>03 · Tiêu đề và thời gian</strong><a href="https://www.google.com/search?q=site%3Aejournal.usm.my%20intitle%3ADigitalisation%20%22Bank%20Efficiency%22%20after%3A2023-12-31" target="_blank" rel="noopener noreferrer">Tìm lại trên Google ↗</a></div>
+        <code>site:ejournal.usm.my intitle:Digitalisation "Bank Efficiency" after:2023-12-31</code>
+        <p>Tìm từ Digitalisation trong tiêu đề và giới hạn thời gian công bố sau năm 2023.</p><p><a href="https://ejournal.usm.my/aamjaf/article/view/aamjaf_vol21-no2-2025_2" target="_blank" rel="noopener noreferrer">Le và cộng sự (2025)</a> dùng dữ liệu đến năm 2019.</p>
+      </li>
+<li>
+        <div><strong>04 · Hai hướng nghiên cứu</strong><a href="https://www.google.com/search?q=site%3Ajelb.hvnh.edu.vn%20%22chuy%E1%BB%83n%20%C4%91%E1%BB%95i%20s%E1%BB%91%22%20(%22r%E1%BB%A7i%20ro%20t%C3%A0i%20ch%C3%ADnh%22%20OR%20%22n%C4%83ng%20l%E1%BB%B1c%20c%E1%BA%A1nh%20tranh%22)" target="_blank" rel="noopener noreferrer">Tìm lại trên Google ↗</a></div>
+        <code>site:jelb.hvnh.edu.vn "chuyển đổi số" ("rủi ro tài chính" OR "năng lực cạnh tranh")</code>
+        <p>Ghép chủ đề chuyển đổi số với một trong hai hướng nghiên cứu bằng OR.</p><p><a href="https://jelb.hvnh.edu.vn/index.php/jelb/article/view/6664" target="_blank" rel="noopener noreferrer">Bùi và Phạm (2025)</a> xét rủi ro tài chính, còn <a href="https://jelb.hvnh.edu.vn/index.php/jelb/article/view/6418" target="_blank" rel="noopener noreferrer">Nguyễn (2023)</a> xét năng lực cạnh tranh.</p>
+      </li></ol>
+      <p><strong>Điều em rút ra.</strong> Từ khóa rộng giúp em nhận ra những cách gọi khác nhau của cùng một chủ đề. Khi đã biết tên tác giả, lọc theo trang và định dạng giúp tìm đúng bản toàn văn. Năm đăng bài vẫn có thể cách xa năm thu thập dữ liệu, nên em đọc cả phần phương pháp trước khi so sánh.</p>
+      </section>
       <h4>15 nguồn trong báo cáo chuyển đổi số ngân hàng</h4>
       ${comparison(
         ['Nguồn thông tin','Tác giả / Tổ chức','Năm','Xếp hạng','Lý do chọn','Hạn chế'],
@@ -95,7 +120,7 @@ const projects = [
           [source('https://www.bis.org/publications/digitalisation-finance','Số hóa tài chính'),'Ủy ban Basel','2024','A · 10/10','Phân tích rủi ro khi phụ thuộc nhà cung cấp công nghệ.','Thiếu ước lượng tổn thất riêng cho Việt Nam.'],
           [source('https://thuvienphapluat.vn/van-ban/tien-te-ngan-hang/Quyet-dinh-810-QD-NHNN-2021-phe-duyet-Ke-hoach-Chuyen-doi-so-nganh-Ngan-hang-den-2025-474917.aspx','Quyết định 810/QĐ-NHNN'),'Ngân hàng Nhà nước Việt Nam','2021','A · 9/10','Xác định chỉ tiêu giao dịch qua kênh số.','Cần số liệu thực hiện để đánh giá kết quả.'],
           [source('https://doi.org/10.1007/978-3-031-71422-1','Ngân hàng hiện đại và số hóa'),'Shpachuk và Trinh','2024','B · 8/10','Khung quản trị trong chương 3 giúp phân loại rủi ro.','Em chỉ đọc được bản xem trước.'],
-          [source('https://doi.org/10.3934/DSFE.2021005','Ý định dùng dịch vụ ngân hàng và Fintech'),'Hoang và cộng sự','2021','B · 8/10','Khảo sát thái độ và ý định trên 234 phiếu hợp lệ.','Số nữ và nam cộng thành 235 nên em không dùng tỷ lệ giới tính.'],
+          [source('https://www.aimspress.com/article/doi/10.3934/DSFE.2021005','Ý định dùng dịch vụ ngân hàng và Fintech'),'Hoang và cộng sự','2021','B · 8/10','Khảo sát thái độ và ý định trên 234 phiếu hợp lệ.','Số nữ và nam cộng thành 235 nên em không dùng tỷ lệ giới tính.'],
           [source('https://thitruongtaichinhtiente.vn/fintech-va-xu-huong-hop-tac-voi-he-thong-ngan-hang-thuong-mai-tai-viet-nam-33443.html','Hợp tác giữa Fintech và ngân hàng'),'Vũ và Lại','2021','B · 7/10','Có ví dụ Vietcombank liên kết với M-Service.','Tỷ lệ 72% tính trên các công ty Fintech năm 2019.'],
           [source('https://sob.ueh.edu.vn/wp-content/uploads/2018/11/11.-DUONG-TAN-KHOA.pdf','Fintech trong lĩnh vực ngân hàng tại Việt Nam'),'Dương Tấn Khoa','2018','B · 7/10','Phân tích rủi ro của từng loại dịch vụ Fintech.','Thiếu dữ liệu về tần suất tổn thất.'],
           [source('https://digital.lib.ueh.edu.vn/handle/UEH/74921','Fintech và các ngân hàng truyền thống'),'Hồ','2025','C · 5/10','Gợi ý hướng tìm hiểu hiệu quả tài chính của 20 ngân hàng.','Em chỉ đọc được hồ sơ và tóm tắt đề án.']
@@ -109,12 +134,12 @@ const projects = [
         <p><strong>60,9%</strong> là tỷ lệ chưa áp dụng trọng số trong khảo sát năm 2024 của World Bank. Có 609 trong 1.000 người cho biết đã thực hiện hoặc nhận thanh toán số.</p>
         <p><strong>Ít nhất 70%</strong> là mục tiêu năm 2025 của Ngân hàng Nhà nước về tỷ lệ giao dịch của khách hàng qua kênh số. Một bên đếm người, một bên đếm giao dịch, nên em không thể lấy hiệu hai tỷ lệ để tính khoảng cách tới mục tiêu.</p>
       </div>`,
-    product:'Tệp PDF gốc có bảng 10 mục và hai ảnh tìm kiếm trên Google, Google Scholar. Bảng 15 nguồn phía trên tóm lược báo cáo Word.',
+    product:'Bảng 10 mục và hai ảnh tìm kiếm thuộc lần khảo sát ban đầu. Báo cáo Word mở rộng danh sách lên 15 nguồn. Bốn truy vấn bổ sung được ghi riêng để có thể lặp lại phép tìm.',
     analysis:'Hoque và cộng sự đo thanh khoản bằng tỷ lệ cho vay trên tiền gửi, còn Bùi và Phạm xét tỷ trọng tài sản thanh khoản. Một ngân hàng có thể giữ nguyên tỷ lệ đầu tiên trong lúc chuyển tiền mặt sang tài sản khó bán hơn.',
     strength:'Em đối chiếu cách chọn mẫu và thước đo để giải thích vì sao các nghiên cứu có kết quả khác nhau.',
     limit:'Mối liên hệ giữa số hóa và tỷ lệ nợ xấu thấp hơn chưa đủ để kết luận về quan hệ nhân quả.',
     lesson:'Trước khi so hai tỷ lệ, em kiểm tra mẫu số, kỳ quan sát và đơn vị được đếm.',
-    integrity:'Em ghi rõ tài liệu nào chỉ đọc được bản tóm tắt hoặc bản xem trước để người đọc biết phạm vi em đã kiểm tra.',
+    integrity:'Em phân biệt nguồn đã đọc toàn văn với những nguồn chỉ có phần tóm tắt. Năm kết quả tra cứu bổ sung đều thuộc danh sách 15 nguồn, nên em không tính chúng lần thứ hai.',
     exhibit:'Tìm kiếm tài liệu học thuật', caption:'So sánh Google, Google Scholar và bảng chọn nguồn.', cover:2, layout:'tall', samples:[1], rows:[1,2]
   },
 {
@@ -175,54 +200,48 @@ const projects = [
   {
     id:4, color:'teal', icon:'users',
     short:'Hợp tác trực tuyến',
-    preview:'Phối hợp cùng nhóm khảo sát thói quen chi tiêu của sinh viên trong bảy ngày.',
+    preview:'Theo dõi công việc và cùng nhóm viết báo cáo về thói quen chi tiêu của sinh viên.',
     title:'Ứng dụng công cụ hợp tác trực tuyến trong quản lý dự án nhóm',
     chapter:'Giao tiếp và hợp tác trong môi trường số', task:'Bài tập 3 · Mục 4.4',
-    summary:'Từ ngày 09 đến 15/11/2026, nhóm em khảo sát thói quen chi tiêu và quản lý tài chính cá nhân của sinh viên. Em phụ trách nội dung khảo sát và tổng hợp dữ liệu.',
+    summary:'Từ ngày 09/11 đến 15/11/2026, nhóm em thực hiện dự án khảo sát thói quen chi tiêu và quản lý tài chính cá nhân của sinh viên. Trong bảy ngày đó, em phụ trách nội dung khảo sát và tổng hợp dữ liệu.',
     goals:[
-      'Xây dựng bảng hỏi, thu thập phản hồi và tổng hợp số liệu để phân tích thực trạng chi tiêu.',
-      'Theo dõi tiến độ cá nhân và phối hợp với các bạn trên cùng một bản báo cáo.',
-      'Sắp xếp tài liệu để nhóm tìm lại được dữ liệu gốc khi cần đối chiếu.'
+      'Xây dựng bảng hỏi và tổng hợp phản hồi để phân tích thói quen chi tiêu của sinh viên.',
+      'Giúp các bạn theo dõi được tiến độ phần việc của em dù cả nhóm có lịch học khác nhau.',
+      'Sắp xếp tài liệu để cả nhóm dễ tìm lại số liệu gốc khi viết báo cáo.'
     ],
     tools:['Trello','Google Forms','Google Docs','Google Drive','Discord'],
     steps:[
-      'Ngày đầu, em tạo thẻ Trello cho từng việc được giao, gắn nhãn màu theo mức ưu tiên, đặt hạn và lập danh sách kiểm tra.',
-      'Em soạn bảng hỏi trên Google Forms, thu thập phản hồi, làm sạch dữ liệu và tổng hợp số liệu thống kê.',
-      'Em tổ chức thư mục trên Google Drive để lưu tài liệu tham khảo, dữ liệu khảo sát và các bản thảo.',
-      'Em viết phần phân tích và đề xuất giải pháp trên Google Docs. Khi phát hiện số liệu chưa thống nhất, em đặt câu hỏi ngay trong bình luận.',
-      'Mỗi tối em báo tiến độ tại kênh #bao-cao-tien-do trên Discord. Em tham gia hai buổi họp thoại để thống nhất bố cục báo cáo.'
+      'Em chia phần việc của mình thành các thẻ Trello. Trên mỗi thẻ, em đặt hạn, gắn nhãn màu theo mức ưu tiên và lập danh sách các bước cần làm.',
+      'Em soạn bảng hỏi trên Google Forms, thu thập phản hồi, làm sạch dữ liệu rồi tổng hợp số liệu thống kê.',
+      'Em lưu tài liệu tham khảo, dữ liệu khảo sát và các bản thảo trong thư mục chung trên Google Drive.',
+      'Em viết phần phân tích thực trạng và đề xuất giải pháp trên Google Docs. Khi số liệu giữa hai phần chưa khớp, em để lại bình luận ngay tại đoạn cần kiểm tra.',
+      'Em cùng các bạn thống nhất bố cục báo cáo qua hai buổi họp thoại trên Discord.'
     ],
-    body:`<h4>Một số thẻ trên bảng Trello</h4>
-      ${comparison(['Trạng thái trong ảnh','Nhiệm vụ','Danh sách kiểm tra'],[
-        ['Cần làm','Hoàn thiện báo cáo và xuất tệp PDF','Không hiển thị'],
-        ['Đang làm','Viết phân tích cơ cấu chi tiêu','2/4 mục'],
-        ['Hoàn thành','Thiết kế bảng hỏi Google Forms','4/4 mục'],
-        ['Hoàn thành','Lập đề cương báo cáo','Không hiển thị'],
-        ['Hoàn thành','Đề xuất giải pháp và kết luận','5/5 mục']
+    body:`<h4>Nhật ký của em trong tuần khảo sát</h4>
+      <p>Bảng này tóm tắt các mốc em ghi trong báo cáo cá nhân từ ngày 09/11 đến 15/11/2026.</p>
+      ${comparison(['Thời điểm','Việc diễn ra','Cách em xử lý'],[
+        ['09/11','Nhóm thống nhất kế hoạch chung.','Em lập danh sách việc cá nhân trên Trello và theo dõi từng thẻ qua ba cột Cần làm, Đang làm và Hoàn thành.'],
+        ['09–10/11','Em làm xong việc trên Google Docs nhưng quên chuyển thẻ, khiến nhóm trưởng tưởng em chậm tiến độ.','Em mở sẵn Trello khi bắt đầu học và dành hai phút cuối ngày để rà lại các thẻ.'],
+        ['12/11','Ba người cùng sửa báo cáo. Khi một bạn chèn bảng, bố cục và phông chữ ở phần em đang viết thay đổi.','Em đề xuất chia sẵn đề mục, mỗi người sửa trong phần của mình và giao một người căn chỉnh toàn bài sau cùng.'],
+        ['Mỗi tối, 09–15/11','Các bạn có lịch học khác nhau nên một số câu hỏi dễ bị trôi trong cuộc trò chuyện.','Em báo tiến độ ở kênh #bao-cao-tien-do trên Discord. Khi cần phản hồi, em tóm tắt câu hỏi ở đầu tin nhắn và gắn tên người phụ trách.']
       ])}
-      <p>Một số ngày trên thẻ nằm ngoài tuần khảo sát 09–15/11. Em dùng hình này để minh họa cách chia việc và theo dõi trạng thái.</p>
-      <h4>Cách em lưu tài liệu khảo sát</h4>
-      <p>Em đánh số bốn thư mục trên Google Drive theo thứ tự thực hiện dự án.</p>
+      <p><strong>Kết quả sau bảy ngày.</strong> Theo phần tự đánh giá trong báo cáo, em đã hoàn thành đúng hạn các việc được giao. Các mốc trong bảng tính từ ngày bắt đầu dự án.</p>
+      <h4>Cách em lưu tài liệu để nhóm cùng tra cứu</h4>
+      <p>Em chia thư mục chung trên Google Drive thành bốn phần và đánh số để các bạn tìm tài liệu theo mục đích sử dụng.</p>
       <ul>
         <li><code>01_Ke_hoach_du_an</code> lưu kế hoạch của nhóm.</li>
-        <li><code>02_Tai_lieu_tham_khao</code> lưu tài liệu để tra cứu.</li>
+        <li><code>02_Tai_lieu_tham_khao</code> lưu tài liệu dùng để đối chiếu.</li>
         <li><code>03_Du_lieu_khao_sat</code> tập hợp dữ liệu khảo sát.</li>
         <li><code>04_San_pham_hoan_thien</code> lưu sản phẩm cuối cùng.</li>
       </ul>
-      <p>Em đặt tên tệp theo thứ tự tên hạng mục, người thực hiện và ngày tháng. Chẳng hạn, <code>Bang_hoi_khao_sat_NhatLinh_1211.docx</code> là bảng hỏi của em ngày 12/11.</p>
-      <h4>Ba vướng mắc khi làm việc chung</h4>
-      <ul>
-        <li><strong>Quên chuyển thẻ.</strong> Trong hai ngày đầu, em đã làm xong việc trên Google Docs nhưng quên cập nhật Trello. Em để sẵn bảng trên trình duyệt và dành hai phút cuối ngày để rà lại các thẻ.</li>
-        <li><strong>Bố cục bị xô lệch.</strong> Ngày thứ tư, ba người cùng sửa báo cáo. Khi một bạn chèn bảng, phần em đang viết bị đổi phông chữ. Em đề xuất chia sẵn đề mục, mỗi người sửa trong phần của mình và giao một người căn chỉnh cuối cùng.</li>
-        <li><strong>Câu hỏi bị trôi.</strong> Khi lịch học của các bạn lệch nhau, em gắn tên người cần trả lời và tóm tắt vấn đề ở đầu tin nhắn Discord. Với nội dung cần sửa, em gắn tên bạn ngay trong bình luận trên Google Docs.</li>
-      </ul>`,
-    product:'Hai hình trong báo cáo cá nhân minh họa bảng công việc trên Trello và cách em sắp xếp tài liệu trên Google Drive.',
-    analysis:'Khi em quên chuyển thẻ, nhóm trưởng tưởng em chậm tiến độ dù phần việc trên Google Docs đã xong. Hai phút rà soát cuối ngày giúp em báo đúng tình hình cho nhóm.',
-    strength:'Em có thể tìm lại bảng số liệu gốc trên Drive trong vài giây khi cần đối chiếu.',
-    limit:'Lịch học khác nhau khiến một số câu hỏi trên Discord phải chờ lâu mới có phản hồi.',
-    lesson:'Em sẽ chia sẵn đề mục trước khi cả nhóm cùng viết và dành bước căn chỉnh cuối cho một người.',
-    integrity:'Khi góp ý cho bạn, em dùng chế độ đề xuất trên Google Docs để giữ lại nội dung gốc và bình luận riêng về số liệu cần kiểm tra.',
-    exhibit:'Bảng công việc nhóm', caption:'Các thẻ Trello và bốn thư mục dùng chung trên Drive.', cover:0, layout:'tall', samples:[1], rows:[2]
+      <p>Tên tệp gồm hạng mục, người thực hiện và ngày tháng, chẳng hạn <code>Bang_hoi_khao_sat_NhatLinh_1211.docx</code>. Nhờ vậy, khi cần kiểm tra một con số, em có thể tìm lại bảng dữ liệu gốc trong thư mục khảo sát.</p>`,
+    product:'Hai hình trong báo cáo minh họa cách chia cột trên Trello và nhóm tệp trên Drive. Một số ngày ở hình Trello nằm ngoài tuần 09–15/11. Tiến độ trong bài dựa trên nhật ký công việc của tuần khảo sát.',
+    analysis:'Điều em bỏ sót trong hai ngày đầu là báo cho nhóm biết phần việc đã xong. Các bạn theo dõi tiến độ trên Trello, còn em viết bài trên Google Docs. Chỉ cần quên chuyển thẻ, hai nơi đã cho thấy hai tình trạng khác nhau.',
+    strength:'Khi cùng viết trên một tệp Google Docs, em đọc được phần của các bạn để nối mạch phân tích của mình với báo cáo chung.',
+    limit:'Khi lịch học lệch nhau, em có lúc phải chờ khá lâu mới nhận được phản hồi trên Discord.',
+    lesson:'Em sẽ dành hai phút cuối mỗi buổi làm việc để kiểm tra xem các thẻ Trello đã phản ánh đúng những gì em vừa hoàn thành chưa.',
+    integrity:'Khi góp ý, em dùng chế độ đề xuất trên Google Docs để giữ nguyên bản viết của bạn. Với số liệu cần đối chiếu, em gắn tên người phụ trách trong bình luận để cùng kiểm tra.',
+    exhibit:'Bảng công việc nhóm', caption:'Hai hình minh họa cách dùng Trello và Google Drive trong dự án khảo sát.', cover:0, layout:'tall', samples:[1], rows:[2]
   },
 {
     id:5, color:'orange', icon:'palette',
@@ -239,9 +258,10 @@ const projects = [
     steps:[
       'Em chọn bốn tình huống gồm tin nhắn giả mạo ngân hàng, ứng dụng cho vay lãi cao, tuyển cộng tác viên đòi tiền cọc và cuộc gọi giả danh cập nhật VNeID hoặc sinh trắc học.',
       'Em so sánh gợi ý của Gemini và ChatGPT theo bối cảnh Việt Nam, giọng văn và giới hạn 35 chữ cho mỗi mục.',
-      'Em kết hợp các tình huống của Gemini với cách rút gọn câu của ChatGPT, rồi đối chiếu thuật ngữ với khuyến cáo của Ngân hàng Nhà nước.',
+      'Em giữ các tình huống quen thuộc với sinh viên Việt Nam do Gemini đề xuất, rồi rút ngắn từng lời cảnh báo dựa vào cách viết của ChatGPT.',
       'Em dùng DALL·E 3 trong Microsoft Designer để tạo hình điện thoại, thẻ ngân hàng và tấm khiên cảnh báo.',
-      'Trên Canva, em chia nội dung thành hai cột, đánh số bốn ô và in đậm cụm “Phòng tránh”.'
+      'Trên Canva, em thử bố cục hai cột với bốn ô đánh số. Mỗi ô đặt lời khuyên ngay sau dấu hiệu nhận biết.',
+      'Bản đăng trên Portfolio xếp bốn tình huống theo chiều dọc để đọc trên điện thoại. Codex hỗ trợ đối chiếu nguồn, biên tập lời khuyên và dàn lại hình từ minh họa của bài thực hành.'
     ],
     body:`<h4>Hai cách viết lời cảnh báo</h4>
       ${comparison(['Tiêu chí','Google Gemini','ChatGPT'],[
@@ -251,10 +271,16 @@ const projects = [
       ])}
       <h4>Điều chỉnh hình minh họa</h4>
       <p>Bản đầu có nền tối và chữ trên màn hình bị biến dạng. Em thêm cụm “no text, clean white background” vào câu lệnh. Ở bản sau, hình điện thoại nổi bật trên nền trắng và dễ tách khỏi nền khi dàn trang.</p>
-      <h4>Nhận diện 4 chiêu trò lừa đảo tài chính trực tuyến nhắm vào sinh viên</h4>
-      <p class="note">Ô số 1 trong ảnh gốc chỉ ghi “1900”, chưa có số tổng đài đầy đủ.</p>
-      <button class="poster" data-show="5:3" aria-label="Phóng to infographic"><img src="bai-5-06.webp" width="943" height="2001" loading="lazy" alt="Infographic gốc về bốn chiêu trò lừa đảo tài chính nhắm vào sinh viên"></button>`,
-    product:'Ba ảnh dưới đây ghi lại gợi ý của ChatGPT, hình minh họa đã chỉnh và bố cục trên Canva. Infographic hoàn chỉnh nằm ở phần sản phẩm phía trên.',
+      <h4>Bốn chiêu lừa đảo trực tuyến và cách phòng tránh</h4>
+      <p>Ở ô tin nhắn giả mạo, em bỏ đầu số chưa đầy đủ và hướng người đọc tự mở ứng dụng ngân hàng. Ô cuối tách riêng cách tải VNeID và cách cập nhật sinh trắc học ngân hàng.</p>
+      <button class="poster" data-show="5:3" aria-label="Phóng to infographic"><img src="bai-5-06.webp?v=12" width="1320" height="2464" loading="lazy" alt="Bốn chiêu lừa đảo trực tuyến và cách phòng tránh dành cho sinh viên"></button>
+      <details class="poster-copy"><summary>Đọc nội dung infographic</summary><ol><li><strong>Tin nhắn mạo danh ngân hàng.</strong> Tin báo khóa tài khoản, kèm đường dẫn yêu cầu xác nhận ngay. Không bấm vào liên kết hay gửi mã OTP. Tự mở ứng dụng của ngân hàng để kiểm tra.</li><li><strong>Ứng dụng cho vay nhanh.</strong> Quảng cáo lãi thấp nhưng giấu phí và đòi quyền truy cập danh bạ. Kiểm tra bên cho vay, lãi và tổng phí phải trả. Từ chối cấp quyền đọc danh bạ.</li><li><strong>Việc nhẹ, phải nạp tiền trước.</strong> Người tuyển cộng tác viên hứa trả hoa hồng nếu bạn đặt cọc hoặc ứng tiền mua hàng. Dừng giao dịch. Không nạp thêm tiền để mở khóa nhiệm vụ hay rút tiền.</li><li><strong>Cuộc gọi giục cài ứng dụng.</strong> Người gọi gửi đường dẫn lạ để “cập nhật” VNeID hoặc thông tin sinh trắc học. Chỉ tải VNeID từ App Store hoặc CH Play. Với sinh trắc học ngân hàng, dùng ứng dụng chính thức của ngân hàng hoặc đến quầy.</li></ol></details>
+      <div class="source-strip"><strong>Nguồn đối chiếu</strong><ul>
+        <li><a href="https://techcombank.com/thong-tin/thong-bao/canh-bao-loi-dung-cap-nhat-sinh-trac-hoc-de-lua-dao" target="_blank" rel="noopener noreferrer">Techcombank</a> · Tin nhắn giả mạo và cập nhật sinh trắc học.</li>
+        <li><a href="https://cdcsnd1.bocongan.gov.vn/print/11913/canh-bao-cac-chieu-tro-lua-dao-truc-tuyen-dip-tet-nguyen-dan-2024" target="_blank" rel="noopener noreferrer">Trường Cao đẳng Cảnh sát nhân dân I</a> · Vay nhanh và lời mời nạp tiền nhận hoa hồng.</li>
+        <li><a href="https://congan.ninhbinh.gov.vn/canh-giac-voi-thu-doan-gia-danh-can-bo-cong-an-huong-dan-cai-dat-ung-dung-vneid-de-lua-dao-chiem-doat-tai-san" target="_blank" rel="noopener noreferrer">Công an tỉnh Ninh Bình</a> · Cuộc gọi giả danh hướng dẫn cài VNeID.</li>
+      </ul></div>`,
+    product:'Ba ảnh ghi lại gợi ý của ChatGPT, hình minh họa và bản dàn trang đầu tiên trên Canva. Bản xuất bản dùng cùng hình điện thoại, với bốn lời khuyên đã được đối chiếu nguồn.',
     analysis:'Ở ô tuyển cộng tác viên, chi tiết “chuyển tiền cọc” nối trực tiếp lời hứa “việc nhẹ lương cao” với lời nhắc không chuyển tiền trước để nhận việc.',
     strength:'Em có thể dùng cách viết ngắn của ChatGPT mà vẫn giữ được các chi tiết về VNeID và sinh trắc học từ gợi ý của Gemini.',
     limit:'Công cụ tạo ảnh còn dễ làm sai chữ tiếng Việt có dấu và thêm chi tiết ngoài yêu cầu.',
@@ -277,7 +303,7 @@ const projects = [
     ],
     tools:['Google Gemini'],
     steps:[
-      'Trong phần tìm hiểu về ĐHQGHN, em phân biệt việc nhờ AI lập dàn ý, rà lỗi với hành vi sao chép bài hoặc tạo số liệu giả. Em ghi lại ba câu lệnh đã dùng với Gemini.',
+      'Em chọn chủ đề việc làm của sinh viên mới ra trường tại Việt Nam để thử ba cách nhờ Gemini hỗ trợ.',
       '<strong>Lập dàn ý.</strong> “Hãy đóng vai cố vấn hướng nghiệp đại học, lập dàn ý 3 luận điểm chính cho bài viết 300 chữ về cơ hội và thách thức của AI đối với sinh viên mới ra trường tại Việt Nam.”',
       '<strong>Viết nháp.</strong> “Dựa trên dàn ý trên, hãy viết một đoạn văn khoảng 250-300 chữ văn phong học thuật, súc tích, có tính thực tiễn tại Việt Nam.”',
       '<strong>Rà soát.</strong> “Hãy chỉ ra 2 điểm còn chung chung trong đoạn văn trên và gợi ý cách bổ sung góc nhìn về kỹ năng thích ứng của sinh viên.”',
@@ -289,6 +315,10 @@ const projects = [
         <p><strong>Trích bản nháp của Gemini</strong> “Để không bị đào thải, sinh viên Việt Nam cần chủ động trang bị kỹ năng làm chủ công cụ AI kết hợp với tư duy phản biện, trí tuệ cảm xúc và năng lực tự học suốt đời.”</p>
         <p><strong>Trích bản em biên tập</strong> “Do đó, bên cạnh kiến thức chuyên môn, sinh viên Việt Nam cần rèn luyện tư duy phản biện, năng lực kiểm chứng thông tin và kỹ năng giao tiếp thấu cảm để khẳng định giá trị bản thân.”</p>
       </div>
+      <h4>Khi nào cần khai báo việc dùng AI?</h4>
+<p>Theo <a href="https://ulis.vnu.edu.vn/infographic-co-gi-moi-trong-quy-dinh-ve-hoat-dong-nckh-dmstkn-cua-sinh-vien/" target="_blank" rel="noopener noreferrer">bản giới thiệu của Trường Đại học Ngoại ngữ, ĐHQGHN</a>, Quyết định 1752/QĐ-ĐHNN ngày 30/9/2026 áp dụng cho hoạt động nghiên cứu, đổi mới sáng tạo và khởi nghiệp của sinh viên trường này. <a href="https://ulis.vnu.edu.vn/files/uploads/2026/10/3-410x1024.png" target="_blank" rel="noopener noreferrer">Điều 4</a> yêu cầu nêu rõ công cụ AI, mục đích và phạm vi sử dụng.</p>
+<p><a href="https://ueb.edu.vn/Tin-Tuc/UEB/tap-huan-ve-nghien-cuu-khoa-hoc-ung-dung-ai-va-huong-dan-su-dung-phan-mem-nghien-cuu-khoa-hoc/47117" target="_blank" rel="noopener noreferrer">Buổi tập huấn giảng viên tại Trường Đại học Kinh tế</a> ngày 23/9/2026 nhấn mạnh việc đối chiếu thông tin với tài liệu gốc và ghi lại cách dùng AI.</p>
+<p>Trong bài về việc làm, em ghi lại cả ba bước nhờ Gemini hỗ trợ. Một nhận xét như “cơ hội thực tập giảm” cần số liệu tuyển dụng qua các năm. Em không dùng lời của chatbot làm bằng chứng cho nhận xét ấy.</p>
       <h4>Ranh giới khi nhờ AI hỗ trợ</h4>
       ${comparison(['Khía cạnh','Cách em dùng AI','Điều cần tránh'],[
         ['Hỗ trợ và gian lận','Hỏi về khái niệm khó hoặc nhờ soát lỗi trong bài em tự viết.','Sao chép lời giải hoặc bài luận do AI viết để nộp.'],
@@ -305,9 +335,9 @@ const projects = [
         <li><strong>Học tập suốt đời cùng công nghệ</strong> Em rèn cách đặt câu hỏi cho AI, đồng thời trau dồi đạo đức nghề nghiệp và sự thấu cảm.</li>
       </ol>`,
     product:'Ba ảnh ghi lại dàn ý, bản nháp và góp ý của Gemini về kỹ năng thích ứng.',
-    analysis:'Khi đọc lại lời khuyên về kỹ năng AI, em nhận ra biết sử dụng một công cụ cơ bản và biết đưa công cụ đó vào công việc là hai yêu cầu khác nhau.',
+    analysis:'Nếu chỉ nêu nghề dễ bị thay thế, bài viết có thể bỏ qua những công việc mà AI chỉ hỗ trợ một phần. Em tách việc xử lý dữ liệu khỏi việc kiểm tra, giải thích và chịu trách nhiệm về kết luận.',
     strength:'Dàn ý ba phần giúp em trình bày cả cơ hội, thách thức và cách sinh viên thích ứng.',
-    limit:'Bản nháp còn thiếu dẫn chứng cụ thể về doanh nghiệp Việt Nam.',
+    limit:'Bản nháp khái quát nhiều ngành nhưng thiếu dữ liệu tuyển dụng tại Việt Nam.',
     lesson:'Em cần hỏi lại những lời khuyên chung chung và gắn từng kỹ năng với công việc mà sinh viên có thể làm.',
     integrity:'Trong báo cáo, em khai báo việc dùng Google Gemini để lập dàn ý và tạo bản nháp, đồng thời trình bày riêng phần em biên tập.',
     exhibit:'Ba bước làm việc với Gemini', caption:'Từ dàn ý đến góp ý cho bài viết về sinh viên mới ra trường.',
@@ -392,8 +422,8 @@ const media = [
   [
     ["01.webp","Gợi ý của ChatGPT cho phần cảnh báo tin nhắn giả mạo ngân hàng.",828,1792],
     ["04.webp","Hình minh họa đã tinh chỉnh với điện thoại, thẻ ngân hàng và khiên bảo vệ.",1240,1268],
-    ["05.webp","Bố cục infographic trong trình biên tập Canva trên điện thoại.",828,1792],
-    ["06.webp","Infographic gốc về bốn hình thức lừa đảo. Ô đầu chỉ ghi “1900”, chưa có số tổng đài đầy đủ.",943,2001]
+    ["05.webp","Bản thử hai cột trên Canva trước khi chỉnh lời cảnh báo và chuyển sang bố cục dọc.",828,1792],
+    ["06.webp","Bốn chiêu lừa đảo trực tuyến và cách phòng tránh. Bản dành cho sinh viên, có ghi nguồn ở cuối ảnh.",1320,2464]
   ],
   [
     ["01.webp","Dàn ý do Gemini gợi ý cho chủ đề AI và cơ hội việc làm của sinh viên mới tốt nghiệp.",828,1792],

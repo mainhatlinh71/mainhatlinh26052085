@@ -42,7 +42,7 @@ $$('[data-icon]').forEach(el => {
   else el.outerHTML = icon(el.dataset.icon);
 });
 const pad = value => String(value).padStart(2,'0');
-const photo = (id, index) => 'bai-' + id + '-' + media[id-1][index][0];
+const photo = (id, index) => 'bai-' + id + '-' + media[id-1][index][0] + (id===5 && index===3 ? '?v=12' : '');
 
 // Tính lại tỉ lệ từ chính tệp ảnh, kể cả khi thay ảnh trong thư mục assets.
 document.addEventListener('load', event => {
@@ -77,6 +77,7 @@ function evidenceRows(p) {
 }
 
 const reportFile = id => 'bai-' + id + '.pdf';
+const reportVersion = location.protocol === 'file:' ? '' : '?v=12';
 const topics = ['Quản lý dữ liệu','Nghiên cứu học thuật','Kinh tế vi mô','Làm việc nhóm','Infographic','Liêm chính học thuật'];
 const docNames = ['Bài 1.pdf','bài 2.pdf và bài 2.docx','bài 3.docx','bài 4.docx','bài 5.docx','bài 6.docx'];
 const labels = ['Tóm tắt nhanh','Chủ đề nghiên cứu','Bài toán thực hành','Tóm tắt dự án','Sản phẩm số','Chủ đề thực hành'];
@@ -86,7 +87,7 @@ function renderProject(p) {
     <div class="print-author">Mai Nhật Linh · 26052085 · TCNH5 – QH-2026-E (K71)</div>
     <div class="report-title">
       <span class="lesson-number" aria-hidden="true">${id}</span>
-      <h3 id="title-${id}">Bài tập ${id} – ${p.title}</h3>
+      <h3 id="title-${id}">Bài ${id} – ${p.title}</h3>
     </div>
     <div class="tags" aria-label="Chủ đề và công cụ">${[topics[id-1],...p.tools].map(t=>`<span>${t}</span>`).join('')}</div>
     <h4>${labels[id-1]}</h4>
@@ -115,7 +116,7 @@ function renderProject(p) {
       <div class="report-images">${evidenceRows(p)}</div>
     </div>
     <div class="article-foot">
-      <a class="button pdf-btn" href="${reportFile(id)}" download="Mai-Nhat-Linh-Bai-${id}.pdf">${icon('download')} Tải báo cáo bài ${id} (PDF)</a>
+      <a class="button pdf-btn" href="${reportFile(id)}${reportVersion}" download="Mai-Nhat-Linh-Bai-${id}.pdf">${icon('download')} Tải báo cáo bài ${id} (PDF)</a>
       <button class="more print-button" type="button" data-print="${id}">${icon('print')} In bài ${id}</button>
       ${next ? `<a class="more next-lesson" href="#bai-${next}">Bài ${next} ${icon('right')}</a>`
         : `<button class="more next-lesson" type="button" data-dismiss-lesson>Đóng bài ${icon('x')}</button>`}
